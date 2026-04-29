@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bgr7jokxb7cxm"]
+
+[ext_resource type="Script" uid="uid://cxvj35d00vxwh" path="res://character_body_3d.gd" id="1_fb3t6"]
+[ext_resource type="ArrayMesh" uid="uid://ch5v7qnxt4j0s" path="res://arraymesh.tres" id="2_fb3t6"]
+[ext_resource type="PackedScene" uid="uid://brfy0kj0cjwm5" path="res://ray_cast_3d_custom.tscn" id="3_vd578"]
+[ext_resource type="Script" uid="uid://vek0ybtdebrh" path="res://hurtbox.gd" id="4_c7tqt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwpo4"]
+radius = 0.7373047
+height = 3.5973206
+
+[node name="Player" type="CharacterBody3D" unique_id=1589950027]
+script = ExtResource("1_fb3t6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1765033993]
+mesh = ExtResource("2_fb3t6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1814188885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6446686, 0)
+shape = SubResource("CapsuleShape3D_iwpo4")
+
+[node name="RayCast3DCustom" parent="." unique_id=832985568 instance=ExtResource("3_vd578")]
+targetClass = ExtResource("4_c7tqt")
+onDetectedEmit = "hurt"
+onLeaveEmit = "not_hurt"

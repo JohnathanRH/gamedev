@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://brfy0kj0cjwm5"]
+
+[ext_resource type="Script" uid="uid://hsjxt85p76tl" path="res://ray_cast_3d_custom.gd" id="1_ograb"]
+
+[node name="RayCast3DCustom" type="RayCast3D" unique_id=832985568]
+target_position = Vector3(0, 0, -100)
+script = ExtResource("1_ograb")

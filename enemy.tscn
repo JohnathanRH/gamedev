@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c0n4v8fwfkabt"]
+
+[ext_resource type="PackedScene" uid="uid://bgr7jokxb7cxm" path="res://character_body_3d.tscn" id="1_7k104"]
+
+[node name="World" type="Node3D" unique_id=1305635923]
+
+[node name="Timer" type="Timer" parent="." unique_id=2032987329]
+
+[node name="Enemy" parent="." unique_id=1589950027 instance=ExtResource("1_7k104")]
+
+[node name="Enemy2" parent="." unique_id=1306762002 instance=ExtResource("1_7k104")]
+
+[node name="Enemy3" parent="." unique_id=520060786 instance=ExtResource("1_7k104")]
+
+[node name="Enemy4" parent="." unique_id=144530039 instance=ExtResource("1_7k104")]
+
+[node name="Enemy5" parent="." unique_id=36895978 instance=ExtResource("1_7k104")]

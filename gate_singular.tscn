@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c8xcx06p1qaes"]
+
+[ext_resource type="Script" uid="uid://dsxk51xqrg53i" path="res://gate_singular.gd" id="1_eck61"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cijtf"]
+size = Vector3(4, 2, 0.049)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xdop"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.3019608)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eck61"]
+material = SubResource("StandardMaterial3D_0xdop")
+size = Vector3(4, 2, 0.049)
+
+[node name="GateSingular" type="StaticBody3D" unique_id=1848985586]
+script = ExtResource("1_eck61")
+metadata/_custom_type_script = "uid://vek0ybtdebrh"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1035373542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_cijtf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1701215926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_eck61")
+
+[node name="Label3D" type="Label3D" parent="MeshInstance3D" unique_id=246748755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100000024, 0.03041488)
+text = "-5"
+font_size = 128

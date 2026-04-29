@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://d0ks7shy1oy1y"]
+
+[ext_resource type="ArrayMesh" uid="uid://ch5v7qnxt4j0s" path="res://arraymesh.tres" id="1_pvxdx"]
+[ext_resource type="Script" uid="uid://br1ijndh7r73b" path="res://multimesh.gd" id="2_3hxkx"]
+[ext_resource type="Script" uid="uid://vek0ybtdebrh" path="res://hurtbox.gd" id="3_3hxkx"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_05vju"]
+transform_format = 1
+mesh = ExtResource("1_pvxdx")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pvxdx"]
+size = Vector3(2.696, 4.512, 0.204)
+
+[node name="multimesh" type="MultiMeshInstance3D" unique_id=1018083993]
+multimesh = SubResource("MultiMesh_05vju")
+script = ExtResource("2_3hxkx")
+
+[node name="Timer" type="Timer" parent="." unique_id=736942356]
+wait_time = 0.1
+
+[node name="hurtbox" type="StaticBody3D" parent="." unique_id=1159842687]
+script = ExtResource("3_3hxkx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="hurtbox" unique_id=396411481]
+shape = SubResource("BoxShape3D_pvxdx")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
